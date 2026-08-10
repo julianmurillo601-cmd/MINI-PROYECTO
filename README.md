@@ -114,4 +114,4 @@ diseño pedagógico del Módulo 1.
 
 ## Autor
 
-Nombre del estudiante o integrantes.
+Julian David Murillo Puentes
