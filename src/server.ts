@@ -5,9 +5,7 @@ import {
 } from "node:http";
 import { URL } from "node:url";
 
-/* ------------------------------------------------------------------ */
-/* Modelo de datos                                                    */
-/* ------------------------------------------------------------------ */
+
 
 interface Book {
   id: number;
@@ -39,9 +37,7 @@ const books: Book[] = [
 let nextId =
   books.reduce((max, book) => Math.max(max, book.id), 0) + 1;
 
-/* ------------------------------------------------------------------ */
-/* Utilidades de respuesta                                            */
-/* ------------------------------------------------------------------ */
+
 
 function sendJson(
   response: ServerResponse,
@@ -79,9 +75,7 @@ async function readJsonBody(request: IncomingMessage): Promise<unknown> {
   return JSON.parse(Buffer.concat(chunks).toString("utf-8"));
 }
 
-/* ------------------------------------------------------------------ */
-/* Validaciones                                                       */
-/* ------------------------------------------------------------------ */
+
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return (
@@ -110,10 +104,8 @@ function isValidBoolean(value: unknown): value is boolean {
   return typeof value === "boolean";
 }
 
-/**
- * Valida el segmento :bookId de la URL.
- * Devuelve el número si es un entero positivo válido, o null si no lo es.
- */
+
+
 function parseBookId(rawId: string): number | null {
   if (!/^\d+$/.test(rawId)) {
     return null;
@@ -125,9 +117,7 @@ function parseBookId(rawId: string): number | null {
   return id;
 }
 
-/* ------------------------------------------------------------------ */
-/* Handlers de endpoints                                              */
-/* ------------------------------------------------------------------ */
+
 
 function handleHealth(response: ServerResponse): void {
   sendJson(response, 200, {
@@ -352,9 +342,7 @@ function handleDeleteBook(response: ServerResponse, rawId: string): void {
   response.end();
 }
 
-/* ------------------------------------------------------------------ */
-/* Servidor y enrutamiento                                            */
-/* ------------------------------------------------------------------ */
+
 
 const BOOK_DETAIL_PATTERN = /^\/api\/books\/([^/]+)$/;
 
